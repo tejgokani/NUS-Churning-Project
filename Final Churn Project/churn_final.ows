@@ -25,7 +25,7 @@
 		<node id="21" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="O6 Select Columns: tenure + MonthlyCharges" position="(1420, 320)" />
 		<node id="22" name="k-Means" qualified_name="Orange.widgets.unsupervised.owkmeans.OWKMeans" project_name="Orange3" version="" title="O6 k-Means (k=3)" position="(1590, 320)" />
 		<node id="23" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="O6 Segments: tenure vs MonthlyCharges" position="(1760, 320)" />
-		<node id="24" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Dependents (fairness flag)" position="(790, -50)" />
+		<node id="24" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Dependents (fairness flag)" position="(683.1372549019608, -94.11764705882351)" />
 		<node id="25" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Partner (fairness flag)" position="(940, -50)" />
 		<node id="26" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="O5 Predictions (LR on TEST)" position="(1100, 1360)" />
 		<node id="27" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="O5 Save: o5_test_predictions.csv" position="(1300, 1360)" />
@@ -369,7 +369,7 @@ Y2xhc3Nlc5SMAk5vlIwDWWVzlIaUdWJhdS4=
 ZZSJjBNkaXNwbGF5X2NvbnZleF9odWxslImMFWRpc3BsYXlfZGVmX3RocmVzaG9sZJSIjBFkaXNw
 bGF5X3BlcmZfbGluZZSJjAdmbl9jb3N0lE30AYwHZnBfY29zdJRN9AGMDXJvY19hdmVyYWdpbmeU
 SwCME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAAAAAAAmAAAHfwAABNoAAAAAAAAA
-JgAAB38AAATaAAAAAAAAAAAHgAAAAAAAAAAmAAAHfwAABNqUjAx0YXJnZXRfcHJpb3KUjBZudW1w
+JgAAB38AAATaAAAAAAAEAAAHgAAAAAAAAAAmAAAHfwAABNqUjAx0YXJnZXRfcHJpb3KUjBZudW1w
 eS5fY29yZS5tdWx0aWFycmF5lIwGc2NhbGFylJOUjAVudW1weZSMBWR0eXBllJOUjAJmOJSJiIeU
 UpQoSwOMATyUTk5OSv////9K/////0sAdJRiQwgAAAAAAAA7QJSGlFKUjAtfX3ZlcnNpb25fX5RL
 AYwQY29udGV4dF9zZXR0aW5nc5RdlCiMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSU
@@ -397,7 +397,7 @@ lEsBhpRoIEsQhpR1Sv7///+GlGgHSwF1jAphdHRyaWJ1dGVzlH2UKGgiSwFoJUsBaChLAWgrSwFo
 E0sCaC5LAWgxSwFoNEsBaDdLAWg6SwFoPUsBaEBLAWhDSwFoRksBaElLAWhMSwFoT0sBaBdLAmga
 SwF1jAVtZXRhc5R9lGgeSwNzdWJhdS4=
 </properties>
-		<properties node_id="22" format="literal">{'auto_commit': True, 'controlAreaVisible': True, 'k': 3, 'k_from': 2, 'k_to': 8, 'max_iterations': 300, 'n_init': 10, 'normalize': True, 'optimize_k': False, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02\xc6\x00\x00\x01\xaf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x00\x00\x02\x00\x00\x00\x07\x80\x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 ', 'selection': 1, 'smart_init': 0, '__version__': 2}</properties>
+		<properties node_id="22" format="literal">{'auto_commit': True, 'controlAreaVisible': True, 'k': 3, 'k_from': 2, 'k_to': 8, 'max_iterations': 300, 'n_init': 10, 'normalize': True, 'optimize_k': False, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02\xc6\x00\x00\x01\xaf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x00\x00\x00\x00\x00\x00\x07\x80\x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 ', 'selection': 1, 'smart_init': 0, '__version__': 2}</properties>
 		<properties node_id="23" format="pickle">gASViAQAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
 bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
 ZW9tZXRyeZRDQgHZ0MsAAwAAAAAAAAAAACYAAARLAAADAQAAAAAAAABGAAAESwAAAwEAAAAAAAAA
@@ -422,8 +422,8 @@ aG9klEsBaCVLAYwKU2lsaG91ZXR0ZZRLAnV1YmF1Lg==
 </properties>
 		<properties node_id="24" format="pickle">gASVNQMAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
 YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
-bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAAAAAAAmAAAESwAA
-ArEAAAAAAAAARgAABEsAAAKxAAAAAAAAAAAHgAAAAAAAAABGAAAESwAAArGUjAtzaG93X2xlZ2Vu
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAAAAAAAmAAAHfwAA
+BNoAAAAAAAAARgAABEsAAAKxAAAAAAAEAAAHgAAAAAAAAAAmAAAHfwAABNqUjAtzaG93X2xlZ2Vu
 ZJSIjApzaG93X3Byb2JzlIiMDHNvcnRfYnlfZnJlcZSJjA9zdGFja2VkX2NvbHVtbnOUiYwPdmlz
 dWFsX3NldHRpbmdzlH2UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jh
 bmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwEY3ZhcpSM
@@ -453,7 +453,7 @@ YXBlcmxlc3NCaWxsaW5nlEsBjA1QYXltZW50TWV0aG9klEsBjA5Nb250aGx5Q2hhcmdlc5RLAmga
 SwF1jAVtZXRhc5R9lIwKY3VzdG9tZXJJRJRLA3N1YmF1Lg==
 </properties>
 		<properties node_id="26" format="pickle">gASVtwIAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZlZFdpZGdldEdlb21ldHJ5
-lENCAdnQywADAAAAAAAAAAAAJgAAB38AAATaAAACQwAAAbIAAAUpAAADPQAAAAAABAAAB4AAAAAA
+lENCAdnQywADAAAAAAAAAAAAJgAAB38AAATaAAAAAAAAACYAAAd/AAAE2gAAAAAABAAAB4AAAAAA
 AAAAJgAAB38AAATalIwJc2VsZWN0aW9ulF2UjAtzaG93X3Njb3Jlc5SIjAtzY29yZV90YWJsZZR9
 lIwQc2hvd19zY29yZV9oaW50c5R9lCiMBk1vZGVsX5SIjAZUcmFpbl+UiYwFVGVzdF+UiYwCQ0GU
 iIwXUHJlY2lzaW9uUmVjYWxsRlN1cHBvcnSUiIwLVGFyZ2V0U2NvcmWUiIwJUHJlY2lzaW9ulIiM
@@ -466,7 +466,7 @@ KYGUfZQojAZ2YWx1ZXOUfZQojBdzaG93X3Byb2JhYmlsaXR5X2Vycm9yc5SIjA9zaG93X3JlZ19l
 cnJvcnOUSwGMC3Nob3duX3Byb2JzlEsBjAx0YXJnZXRfY2xhc3OUjACUaAd9lGgjSwN1jAdjbGFz
 c2VzlIwCTm+UjANZZXOUhpR1YmF1Lg==
 </properties>
-		<properties node_id="27" format="literal">{'add_type_annotations': False, 'auto_save': True, 'controlAreaVisible': True, 'filter': 'Comma-separated values (*.csv)', 'savedWidgetGeometry': None, 'stored_name': 'o5_test_predictions.csv', 'stored_path': '.', '__version__': 3}</properties>
+		<properties node_id="27" format="literal">{'add_type_annotations': False, 'auto_save': True, 'controlAreaVisible': True, 'filter': 'Comma-separated values (*.csv)', 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x038\x00\x00\x02\x15\x00\x00\x043\x00\x00\x02\xbb\x00\x00\x038\x00\x00\x025\x00\x00\x043\x00\x00\x02\xbb\x00\x00\x00\x00\x02\x00\x00\x00\x07\x80\x00\x00\x038\x00\x00\x025\x00\x00\x043\x00\x00\x02\xbb', 'stored_name': 'o5_test_predictions.csv', 'stored_path': '.', '__version__': 3}</properties>
 	</node_properties>
 	<session_state>
 		<window_groups />
