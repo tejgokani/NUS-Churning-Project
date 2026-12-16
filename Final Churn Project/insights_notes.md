@@ -101,3 +101,26 @@ Base assumptions (labelled, adjustable): margin 30% of the bill, 12-month horizo
 - **Break-even success rate** at the best cutoff is **22.5%**: the offer must keep about 1 in 4.5 targeted churners just to pay for itself.
 - **The margins are thin.** At a 30% margin, a 10% success rate or a $100 offer means no cutoff makes money.
 - **The cutoff is a business decision.** The more a saved customer is worth, the lower the cutoff should be (50% margin, 30% success → 0.47, $14.7k).
+
+---
+
+## Fairness results (Colab C3, cutoff 0.57, TEST customers)
+
+| Column | More false alarms for | Stayers wrongly flagged | Ratio | Verdict |
+|---|---|---|---|---|
+| SeniorCitizen | Seniors | 18.1% vs 3.4% | 5.3× | **FLAG** |
+| Dependents | No dependents | 7.9% vs 0.5% | 15.8× | **FLAG** |
+| Partner | No partner | 8.4% vs 2.4% | 3.5× | **FLAG** |
+| gender | Female | 5.7% vs 4.7% | 1.2× | ok |
+
+- **Per flag, the model is equally right for every group** (precision about 73–74%). But it is **more suspicious** of seniors, single customers and customers without dependents, because they really do churn more. With different churn rates you can't have equal precision and equal false-alarm rates at once.
+- **Equalising with a senior-only cutoff (0.74) has a cost:** the senior catch rate falls from 61.6% to 20.2% and profit falls 22%. It is also age-based treatment, so it needs legal review.
+- **Recommendation:** keep one cutoff, but make the action harmless: soft, opt-in offers (no pressure calls), human review of senior flags, and false-alarm rates tracked by group in every campaign.
+
+## Trial design (Colab C4, simulated)
+
+- **Top-risk TEST customers** (prob ≥ 0.57): 205, churn 73.7%, randomised into 102 treated vs 103 control.
+- **With no real offer:** 72.5% vs 74.8% churn, p = 0.72, so **no detectable effect.**
+- **Power caveat:** a trial of ~100 per arm only reliably detects an offer that saves **≥ 25%** of churners. It misses a real 10% effect **78%** of the time.
+- **Size the trial first:** ~606 per arm for a 10% effect, ~160 per arm for 20%. Run it on the whole base's top-risk group, not a sample.
+- **Takeaway:** never conclude "the offer doesn't work" from a small trial.

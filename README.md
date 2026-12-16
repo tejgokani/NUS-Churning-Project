@@ -6,7 +6,7 @@
 Data: 7,043 telecom customers (`Project/churn.csv`), of whom **1,869 (26.5%) churned**.
 Built with **Orange** (visual workflow) and **Python/Colab**, using only methods from the NUS course slides.
 
-> **Status:** Orange workflow O1–O6 is complete. Colab C1 (course-code bugs) and C2 (profit by cutoff) are done. C3 (fairness) and C4 (trial) are next.
+> **Status:** complete. Orange workflow O1–O6, a fairness flag, and Colab C1–C4 (course-code bugs, profit by cutoff, fairness, trial design).
 
 ---
 
@@ -48,13 +48,32 @@ Base assumptions (change them in the notebook): margin 30% of the bill, 12-month
 - **The offer must work at least 22.5% of the time** (break-even success rate) to pay for itself.
 - **The margins are thin.** If the offer works only 10% of the time, or costs $100, no targeting makes money at a 30% margin.
 
-## 5. ⚠ Fairness flag
+## 5. ⚠ Fairness: who gets wrongly flagged? (Colab C3)
 
-SeniorCitizen (churn 41.7% vs 23.6%), gender (no gap), Dependents (31.3% vs 15.5%; also a **proxy for age**) and Partner (33.0% vs 19.7%) describe the *person*. Campaigns should not end up targeting older customers just for their age. These columns stay in the model, and the per-group error check is Colab C3 (in progress).
+At the 0.57 cutoff, share of customers who were **staying** but got flagged as leavers:
 
-## 6. Findings vs hypotheses
+| Group | Wrongly flagged | vs other group | Verdict |
+|---|---|---|---|
+| Seniors | **18.1%** | 3.4% | **5.3×, FLAG** |
+| No dependents | 7.9% | 0.5% | **15.8×, FLAG** (also a proxy for age) |
+| No partner | 8.4% | 2.4% | **3.5×, FLAG** |
+| Female vs male | 5.7% | 4.7% | 1.2×, ok |
 
-Everything in sections 1–4 is **measured from the data**. These are **hypotheses to test with a trial**, not facts:
+- **Per flag, the model is equally right for every group** (≈ 73–74% of flagged customers really churn). It is just *more suspicious* of these groups, because they really do churn more.
+- **For campaigns:** don't use pressure tactics on flagged customers. Use soft, opt-in offers, have a person review senior flags, and track these rates every campaign.
+- A separate, stricter cutoff for seniors would equalise false alarms, but it would catch only 20% of senior churners (vs 62%) and cut profit 22%. It is also age-based treatment, so it needs legal review first.
+
+## 6. Test the offer before scaling it (Colab C4)
+
+A prediction says *who* is at risk. It doesn't prove the offer makes them stay. Run a **randomised trial**: top-risk customers split into offer vs no offer.
+
+- **A trial of ~100 per group reliably detects only an offer that saves ≥ 25% of churners.** It misses a real 10% effect 78% of the time.
+- **Plan ~600 customers per group** to measure a 10% effect (≈ the whole customer base's top-risk group).
+- **"No detectable effect" from a small trial ≠ "the offer doesn't work."**
+
+## 7. Findings vs hypotheses
+
+Everything in sections 1–6 is **measured from the data** (C4's trial is a simulation of the design). These are **hypotheses to test with a trial**, not facts:
 
 - Long-tenure month-to-month customers *may* be ex-contract customers who were never offered a renewal. The data has no contract history.
 - Bill shock after introductory pricing, fiber service quality, and streaming moving to competitors are all plausible but unproven.
@@ -70,7 +89,7 @@ The data is one snapshot. It shows patterns, not causes.
 | `Final Churn Project/insights_notes.md` | **Start here.** Plain-language findings, segments, profit and fairness notes |
 | `Final Churn Project/churn_log.xlsx` | Full audit log. **Steps** (every action, why, settings, outcome, slide reference, screenshot), **Data changes**, **Tuning runs** (46 runs), **Final results** (test metrics per model) |
 | `Final Churn Project/churn_final.ows` | Orange workflow (open in Orange 3), with colour-coded WHY / HOW / OUTCOME notes per group |
-| `Final Churn Project/churn_colab.ipynb` | Colab notebook (C1, C2 so far), saved with outputs |
+| `Final Churn Project/churn_colab.ipynb` | Colab notebook (C1–C4), saved with outputs, ending in a one-table summary |
 | `Final Churn Project/o5_test_predictions.csv` | Churn probability for each of the 1,408 test customers from the chosen model, exported from Orange |
 | `Final Churn Project/screenshots/` | All charts and canvas screenshots. `FULL_workflow.png` is the whole workflow; `archive_removed_widgets/` holds charts from widgets later removed |
 | `Final Churn Project/nb_src/` | Source used to build and run the notebook (`cells.py`, `build_notebook.py`) |

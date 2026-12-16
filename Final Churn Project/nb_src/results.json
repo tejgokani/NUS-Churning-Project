@@ -384,5 +384,385 @@
    "max_profit": 54352,
    "targeted": 517
   }
+ ],
+ "R_C3": [
+  {
+   "cutoff": 0.5,
+   "column": "SeniorCitizen",
+   "group": "Not senior",
+   "customers": 1182,
+   "actual churn": 0.233,
+   "flagged": 0.146,
+   "FALSE-ALARM rate (FPR)": 0.061,
+   "FPR 95% CI": "0.047\u20130.078",
+   "CATCH rate (TPR)": 0.425,
+   "precision": 0.68,
+   "AUC": 0.841
+  },
+  {
+   "cutoff": 0.5,
+   "column": "SeniorCitizen",
+   "group": "Senior",
+   "customers": 226,
+   "actual churn": 0.438,
+   "flagged": 0.442,
+   "FALSE-ALARM rate (FPR)": 0.228,
+   "FPR 95% CI": "0.164\u20130.309",
+   "CATCH rate (TPR)": 0.717,
+   "precision": 0.71,
+   "AUC": 0.822
+  },
+  {
+   "cutoff": 0.5,
+   "column": "gender",
+   "group": "Female",
+   "customers": 701,
+   "actual churn": 0.255,
+   "flagged": 0.195,
+   "FALSE-ALARM rate (FPR)": 0.086,
+   "FPR 95% CI": "0.065\u20130.113",
+   "CATCH rate (TPR)": 0.514,
+   "precision": 0.672,
+   "AUC": 0.862
+  },
+  {
+   "cutoff": 0.5,
+   "column": "gender",
+   "group": "Male",
+   "customers": 707,
+   "actual churn": 0.276,
+   "flagged": 0.191,
+   "FALSE-ALARM rate (FPR)": 0.076,
+   "FPR 95% CI": "0.056\u20130.102",
+   "CATCH rate (TPR)": 0.492,
+   "precision": 0.711,
+   "AUC": 0.833
+  },
+  {
+   "cutoff": 0.5,
+   "column": "Dependents",
+   "group": "No dependents",
+   "customers": 967,
+   "actual churn": 0.316,
+   "flagged": 0.263,
+   "FALSE-ALARM rate (FPR)": 0.121,
+   "FPR 95% CI": "0.098\u20130.148",
+   "CATCH rate (TPR)": 0.569,
+   "precision": 0.685,
+   "AUC": 0.831
+  },
+  {
+   "cutoff": 0.5,
+   "column": "Dependents",
+   "group": "Has dependents",
+   "customers": 441,
+   "actual churn": 0.154,
+   "flagged": 0.041,
+   "FALSE-ALARM rate (FPR)": 0.011,
+   "FPR 95% CI": "0.004\u20130.027",
+   "CATCH rate (TPR)": 0.206,
+   "precision": 0.778,
+   "AUC": 0.853
+  },
+  {
+   "cutoff": 0.5,
+   "column": "Partner",
+   "group": "No partner",
+   "customers": 720,
+   "actual churn": 0.322,
+   "flagged": 0.275,
+   "FALSE-ALARM rate (FPR)": 0.129,
+   "FPR 95% CI": "0.102\u20130.162",
+   "CATCH rate (TPR)": 0.582,
+   "precision": 0.682,
+   "AUC": 0.827
+  },
+  {
+   "cutoff": 0.5,
+   "column": "Partner",
+   "group": "Has partner",
+   "customers": 688,
+   "actual churn": 0.206,
+   "flagged": 0.108,
+   "FALSE-ALARM rate (FPR)": 0.038,
+   "FPR 95% CI": "0.025\u20130.058",
+   "CATCH rate (TPR)": 0.373,
+   "precision": 0.716,
+   "AUC": 0.861
+  },
+  {
+   "cutoff": 0.57,
+   "column": "SeniorCitizen",
+   "group": "Not senior",
+   "customers": 1182,
+   "actual churn": 0.233,
+   "flagged": 0.102,
+   "FALSE-ALARM rate (FPR)": 0.034,
+   "FPR 95% CI": "0.024\u20130.048",
+   "CATCH rate (TPR)": 0.327,
+   "precision": 0.744,
+   "AUC": 0.841
+  },
+  {
+   "cutoff": 0.57,
+   "column": "SeniorCitizen",
+   "group": "Senior",
+   "customers": 226,
+   "actual churn": 0.438,
+   "flagged": 0.372,
+   "FALSE-ALARM rate (FPR)": 0.181,
+   "FPR 95% CI": "0.124\u20130.257",
+   "CATCH rate (TPR)": 0.616,
+   "precision": 0.726,
+   "AUC": 0.822
+  },
+  {
+   "cutoff": 0.57,
+   "column": "gender",
+   "group": "Female",
+   "customers": 701,
+   "actual churn": 0.255,
+   "flagged": 0.155,
+   "FALSE-ALARM rate (FPR)": 0.057,
+   "FPR 95% CI": "0.041\u20130.081",
+   "CATCH rate (TPR)": 0.441,
+   "precision": 0.725,
+   "AUC": 0.862
+  },
+  {
+   "cutoff": 0.57,
+   "column": "gender",
+   "group": "Male",
+   "customers": 707,
+   "actual churn": 0.276,
+   "flagged": 0.136,
+   "FALSE-ALARM rate (FPR)": 0.047,
+   "FPR 95% CI": "0.032\u20130.069",
+   "CATCH rate (TPR)": 0.369,
+   "precision": 0.75,
+   "AUC": 0.833
+  },
+  {
+   "cutoff": 0.57,
+   "column": "Dependents",
+   "group": "No dependents",
+   "customers": 967,
+   "actual churn": 0.316,
+   "flagged": 0.2,
+   "FALSE-ALARM rate (FPR)": 0.079,
+   "FPR 95% CI": "0.060\u20130.102",
+   "CATCH rate (TPR)": 0.461,
+   "precision": 0.731,
+   "AUC": 0.831
+  },
+  {
+   "cutoff": 0.57,
+   "column": "Dependents",
+   "group": "Has dependents",
+   "customers": 441,
+   "actual churn": 0.154,
+   "flagged": 0.027,
+   "FALSE-ALARM rate (FPR)": 0.005,
+   "FPR 95% CI": "0.001\u20130.019",
+   "CATCH rate (TPR)": 0.147,
+   "precision": 0.833,
+   "AUC": 0.853
+  },
+  {
+   "cutoff": 0.57,
+   "column": "Partner",
+   "group": "No partner",
+   "customers": 720,
+   "actual churn": 0.322,
+   "flagged": 0.211,
+   "FALSE-ALARM rate (FPR)": 0.084,
+   "FPR 95% CI": "0.063\u20130.112",
+   "CATCH rate (TPR)": 0.478,
+   "precision": 0.73,
+   "AUC": 0.827
+  },
+  {
+   "cutoff": 0.57,
+   "column": "Partner",
+   "group": "Has partner",
+   "customers": 688,
+   "actual churn": 0.206,
+   "flagged": 0.077,
+   "FALSE-ALARM rate (FPR)": 0.024,
+   "FPR 95% CI": "0.014\u20130.040",
+   "CATCH rate (TPR)": 0.282,
+   "precision": 0.755,
+   "AUC": 0.861
+  }
+ ],
+ "R_C3_DISP": [
+  {
+   "cutoff": 0.5,
+   "column": "SeniorCitizen",
+   "more false alarms for": "Senior",
+   "FPR": "22.8% vs 6.1%",
+   "FPR ratio": 3.7,
+   "catch rate": "71.7% vs 42.5%",
+   "precision": "71.0% vs 68.0%",
+   "verdict": "FLAG"
+  },
+  {
+   "cutoff": 0.5,
+   "column": "gender",
+   "more false alarms for": "Female",
+   "FPR": "8.6% vs 7.6%",
+   "FPR ratio": 1.1,
+   "catch rate": "51.4% vs 49.2%",
+   "precision": "67.2% vs 71.1%",
+   "verdict": "ok"
+  },
+  {
+   "cutoff": 0.5,
+   "column": "Dependents",
+   "more false alarms for": "No dependents",
+   "FPR": "12.1% vs 1.1%",
+   "FPR ratio": 11.0,
+   "catch rate": "56.9% vs 20.6%",
+   "precision": "68.5% vs 77.8%",
+   "verdict": "FLAG"
+  },
+  {
+   "cutoff": 0.5,
+   "column": "Partner",
+   "more false alarms for": "No partner",
+   "FPR": "12.9% vs 3.8%",
+   "FPR ratio": 3.4,
+   "catch rate": "58.2% vs 37.3%",
+   "precision": "68.2% vs 71.6%",
+   "verdict": "FLAG"
+  },
+  {
+   "cutoff": 0.57,
+   "column": "SeniorCitizen",
+   "more false alarms for": "Senior",
+   "FPR": "18.1% vs 3.4%",
+   "FPR ratio": 5.3,
+   "catch rate": "61.6% vs 32.7%",
+   "precision": "72.6% vs 74.4%",
+   "verdict": "FLAG"
+  },
+  {
+   "cutoff": 0.57,
+   "column": "gender",
+   "more false alarms for": "Female",
+   "FPR": "5.7% vs 4.7%",
+   "FPR ratio": 1.2,
+   "catch rate": "44.1% vs 36.9%",
+   "precision": "72.5% vs 75.0%",
+   "verdict": "ok"
+  },
+  {
+   "cutoff": 0.57,
+   "column": "Dependents",
+   "more false alarms for": "No dependents",
+   "FPR": "7.9% vs 0.5%",
+   "FPR ratio": 15.8,
+   "catch rate": "46.1% vs 14.7%",
+   "precision": "73.1% vs 83.3%",
+   "verdict": "FLAG"
+  },
+  {
+   "cutoff": 0.57,
+   "column": "Partner",
+   "more false alarms for": "No partner",
+   "FPR": "8.4% vs 2.4%",
+   "FPR ratio": 3.5,
+   "catch rate": "47.8% vs 28.2%",
+   "precision": "73.0% vs 75.5%",
+   "verdict": "FLAG"
+  }
+ ],
+ "R_C3_MIT": [
+  {
+   "policy": "One cutoff 0.57 for everyone",
+   "targeted": 205,
+   "profit": 3397,
+   "senior_FPR": 0.181,
+   "senior_catch_rate": 0.616,
+   "nonsenior_FPR": 0.034
+  },
+  {
+   "policy": "Seniors 0.74, others 0.57",
+   "targeted": 145,
+   "profit": 2653,
+   "senior_FPR": 0.031,
+   "senior_catch_rate": 0.202,
+   "nonsenior_FPR": 0.034
+  }
+ ],
+ "R_C4_TRIAL": {
+  "n_top": 205,
+  "p0": 0.7365853658536585,
+  "treated": 102,
+  "control": 103,
+  "churn_t": 0.7254901960784313,
+  "churn_c": 0.7475728155339806,
+  "p": 0.7196776861072555,
+  "ci": [
+   -0.1413663894647072,
+   0.09784445996630349
+  ]
+ },
+ "R_C4_POWER": [
+  {
+   "offer saves": "5% of churners",
+   "control churn": "73.7%",
+   "treated churn": "70.0%",
+   "power with 102 per arm": "9%",
+   "customers needed per arm (80% power)": 2341
+  },
+  {
+   "offer saves": "10% of churners",
+   "control churn": "73.7%",
+   "treated churn": "66.3%",
+   "power with 102 per arm": "21%",
+   "customers needed per arm (80% power)": 606
+  },
+  {
+   "offer saves": "20% of churners",
+   "control churn": "73.7%",
+   "treated churn": "58.9%",
+   "power with 102 per arm": "61%",
+   "customers needed per arm (80% power)": 160
+  },
+  {
+   "offer saves": "30% of churners",
+   "control churn": "73.7%",
+   "treated churn": "51.6%",
+   "power with 102 per arm": "91%",
+   "customers needed per arm (80% power)": 74
+  }
+ ],
+ "R_C4_MDE": {
+  "h": 0.3913465290984105,
+  "p1": 0.5506827615185973,
+  "saves": 0.25238433038865926
+ },
+ "R_C4_SIM": [
+  {
+   "true effect: offer saves": "0% of churners",
+   "share of trials that detect it": "2%"
+  },
+  {
+   "true effect: offer saves": "5% of churners",
+   "share of trials that detect it": "9%"
+  },
+  {
+   "true effect: offer saves": "10% of churners",
+   "share of trials that detect it": "22%"
+  },
+  {
+   "true effect: offer saves": "20% of churners",
+   "share of trials that detect it": "61%"
+  },
+  {
+   "true effect: offer saves": "30% of churners",
+   "share of trials that detect it": "90%"
+  }
  ]
 }

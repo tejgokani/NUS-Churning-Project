@@ -231,3 +231,218 @@ for value, label in [('max_profit', 'max profit ($)'), ('best_cutoff', 'best cut
     display(t.rename(columns=lambda c: f'{label}, offer ${c}'))
 '''),
 ]
+
+CELLS += [
+('md', r'''
+---
+## C3 · Fairness: does the model's error fall more on some groups?
+
+**WHY:** A model can be accurate overall and still make most of its mistakes on one group. A **false alarm** means a happy customer gets treated as a leaver: retention calls, offers, pressure. Fairness is a Responsible AI principle (Day 1 slide 45). Age is a protected trait, and the O2 fairness flag showed that **Dependents is a proxy for age**.
+
+**HOW:** On the 1,408 TEST predictions, at the 0.50 default and C2's best cutoff (0.57), for both groups of SeniorCitizen, gender, Dependents and Partner:
+* the **false-alarm rate** (share of *stayers* wrongly flagged, FPR, with a 95% confidence interval)
+* the **catch rate** (share of churners flagged, TPR)
+* precision and AUC.
+
+An FPR ratio above 1.25 between two groups = **FLAG**. Then a **mitigation test**: a separate, higher cutoff for seniors so their false-alarm rate matches everyone else's.
+
+**OUTCOME** (cutoff 0.57):
+* **Seniors:** 18.1% of senior stayers are wrongly flagged vs 3.4% of non-seniors (**5.3×**; 3.7× at 0.50). The 95% intervals don't overlap (12.4–25.7% vs 2.4–4.8%), so this is real, not noise.
+* **No dependents:** 7.9% vs 0.5% (**15.8×**). **No partner:** 8.4% vs 2.4% (**3.5×**). **Gender:** 5.7% vs 4.7% (1.2×, **ok**).
+* **Why:** these groups really do churn more (seniors 43.8% vs 23.3% in TEST), so the model scores them higher. **Precision is almost equal** (72.6% vs 74.4%): when the model flags a senior, it is right as often as for anyone else. So it is *equally trustworthy per flag* but *more suspicious of seniors*. When churn rates differ between groups, you cannot have equal precision *and* equal false-alarm rates at the same time; the business has to choose which one matters.
+* **Mitigation:** a senior cutoff of 0.74 equalises false alarms (3.1% vs 3.4%), but it catches only **20.2%** of senior churners instead of 61.6%, and profit falls from **$3,397 to $2,653 (−22%)**. A separate cutoff by age is itself age-based treatment, so it needs legal review.
+* **Recommendation:** keep one cutoff, but make the *action* harmless for anyone wrongly flagged: soft, opt-in offers (no pressure calls), human review of senior flags, and track false-alarm rates by group in every campaign.
+'''),
+('code', r'''
+from statsmodels.stats.proportion import proportion_confint
+
+GROUPS = {'SeniorCitizen': {0: 'Not senior', 1: 'Senior'},
+          'gender': {'Female': 'Female', 'Male': 'Male'},
+          'Dependents': {'No': 'No dependents', 'Yes': 'Has dependents'},
+          'Partner': {'No': 'No partner', 'Yes': 'Has partner'}}
+
+def group_metrics(cutoff):
+    flag = prob >= cutoff
+    rows = []
+    for col, names in GROUPS.items():
+        for val, name in names.items():
+            m = (preds[col] == val).values
+            stay, churn = m & ~y, m & y
+            fp, tp = (flag & stay).sum(), (flag & churn).sum()
+            lo, hi = proportion_confint(fp, stay.sum(), method='wilson')
+            rows.append({'cutoff': cutoff, 'column': col, 'group': name, 'customers': int(m.sum()),
+                         'actual churn': round(y[m].mean(), 3), 'flagged': round(flag[m].mean(), 3),
+                         'FALSE-ALARM rate (FPR)': round(fp / stay.sum(), 3), 'FPR 95% CI': f'{lo:.3f}–{hi:.3f}',
+                         'CATCH rate (TPR)': round(tp / churn.sum(), 3),
+                         'precision': round(tp / max(flag[m].sum(), 1), 3), 'AUC': round(roc_auc_score(y[m], prob[m]), 3)})
+    return pd.DataFrame(rows)
+
+fair = pd.concat([group_metrics(0.50), group_metrics(float(best.cutoff))])
+R_C3 = fair.to_dict('records')
+display(fair.set_index(['cutoff', 'column', 'group']))
+'''),
+('code', r'''
+# Disparity: ratio of false-alarm rates between the two groups of each column (1.0 = equal).
+# Rule of thumb used here: a ratio above 1.25 (or below 0.8) is worth flagging.
+disp = []
+for cutoff, d in fair.groupby('cutoff'):
+    for col, g in d.groupby('column', sort=False):
+        a, b = g.iloc[0], g.iloc[1]
+        hi, lo = (a, b) if a['FALSE-ALARM rate (FPR)'] >= b['FALSE-ALARM rate (FPR)'] else (b, a)
+        ratio = hi['FALSE-ALARM rate (FPR)'] / max(lo['FALSE-ALARM rate (FPR)'], 1e-9)
+        disp.append({'cutoff': cutoff, 'column': col, 'more false alarms for': hi['group'],
+                     'FPR': f"{hi['FALSE-ALARM rate (FPR)']:.1%} vs {lo['FALSE-ALARM rate (FPR)']:.1%}",
+                     'FPR ratio': round(ratio, 1),
+                     'catch rate': f"{hi['CATCH rate (TPR)']:.1%} vs {lo['CATCH rate (TPR)']:.1%}",
+                     'precision': f"{hi['precision']:.1%} vs {lo['precision']:.1%}",
+                     'verdict': 'FLAG' if ratio > 1.25 else 'ok'})
+disp = pd.DataFrame(disp)
+R_C3_DISP = disp.to_dict('records')
+display(disp.set_index(['cutoff', 'column']))
+
+fig, ax = plt.subplots(figsize=(10, 3.6))
+d = fair[fair.cutoff == float(best.cutoff)]
+colors = ['#D62728' if g in ('Senior', 'No dependents', 'No partner') else '#1F77B4' for g in d.group]
+ax.bar(range(len(d)), d['FALSE-ALARM rate (FPR)'], color=colors)
+ax.set_xticks(range(len(d))); ax.set_xticklabels(d.group, rotation=20)
+ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f'{v:.1%}'))
+ax.set_ylabel('Stayers wrongly flagged'); ax.grid(axis='y', alpha=.3)
+ax.set_title(f'False-alarm rate by group (cutoff {best.cutoff:.2f}): seniors, no-dependents and no-partner customers get far more')
+plt.tight_layout(); plt.show()
+'''),
+('code', r'''
+# Mitigation test: give seniors a higher cutoff so their false-alarm rate matches non-seniors.
+# (Shown to quantify the trade-off. A separate cutoff by age is itself age-based treatment, so check this with legal first.)
+senior = (preds['SeniorCitizen'] == 1).values
+base_c = float(best.cutoff)
+target_fpr = ((prob >= base_c) & ~y & ~senior).sum() / (~y & ~senior).sum()
+grid = np.round(np.arange(base_c, 0.96, 0.01), 2)
+sen_c = next(c for c in grid if ((prob >= c) & ~y & senior).sum() / (~y & senior).sum() <= target_fpr)
+
+def policy(flag):
+    tgt = flag
+    profit = SUCCESS_RATE * (bill[tgt & y] * MARGIN_RATE * HORIZON).sum() - OFFER_COST * tgt.sum()
+    sfpr = (tgt & ~y & senior).sum() / (~y & senior).sum(); stpr = (tgt & y & senior).sum() / (y & senior).sum()
+    return dict(targeted=int(tgt.sum()), profit=round(profit), senior_FPR=round(sfpr, 3), senior_catch_rate=round(stpr, 3),
+                nonsenior_FPR=round(target_fpr, 3))
+
+same = policy(prob >= base_c)
+split = policy(np.where(senior, prob >= sen_c, prob >= base_c))
+mitig = pd.DataFrame([dict(policy=f'One cutoff {base_c:.2f} for everyone', **same),
+                      dict(policy=f'Seniors {sen_c:.2f}, others {base_c:.2f}', **split)]).set_index('policy')
+R_C3_MIT = mitig.reset_index().to_dict('records')
+display(mitig)
+'''),
+('md', r'''
+---
+## C4 · Orange Belgium-style trial: top-risk treated vs control (simulated)
+
+**WHY:** The model predicts *who* will leave. It does **not** prove that an offer makes them stay. Some top-risk customers leave whatever you do, and some would have stayed anyway. Only a **randomised trial** (treated vs control) measures the offer's real effect. This follows the Orange Belgium-style design in the brief: treat top-risk customers and compare them with a random control group. The course materials don't give details of the real study, so this is a **simulation on our data**.
+
+**HOW:**
+1. Take the **205 TEST customers with churn probability ≥ 0.57** (C2's best cutoff; actual churn 73.7%).
+2. Randomly split them 50/50 (seed 42): 102 treated, 103 control.
+3. This data has no offer in it, so the comparison shows what a *null result* looks like. Two-proportion z-test and 95% confidence interval.
+4. **Power check:** how big must the effect, or the trial, be to detect it? Then 2,000 simulated trials in which the offer truly saves 0–30% of churners.
+
+**OUTCOME:**
+* Treated **72.5%** vs control **74.8%** churn: a difference of −2.2 points, 95% CI −14.1 to +9.8, **p = 0.72 → no detectable effect.**
+* **Power caveat:** with about 100 per arm, the trial reliably (80%) detects only an offer that saves **≥ 25% of churners** (73.7% → 55.1%). If the offer really saves 10%, this trial **misses it 78% of the time** (it detects only 22%). At 5%, it detects 9%.
+* Detecting a 10% effect needs about **606 customers per arm**, i.e. ~1,200 top-risk customers, roughly the whole base's top-risk group (~1,025). A 5% effect needs **2,341 per arm**.
+* C2's break-even success rate (≥ 22.5%) sits right at the edge of what this trial can see.
+
+**Lesson:** "no detectable effect" from a small trial ≠ "the offer doesn't work". Size the trial *before* running it, run it on the whole top-risk base, and only then decide.
+'''),
+('code', r'''
+from statsmodels.stats.proportion import proportions_ztest, confint_proportions_2indep
+from statsmodels.stats.power import NormalIndPower
+from statsmodels.stats.proportion import proportion_effectsize
+
+# 1) The trial: take the top-risk customers (C2's best cutoff) and randomly split them 50/50
+top = np.where(prob >= best.cutoff)[0]
+rng = np.random.default_rng(42)
+perm = rng.permutation(top)
+treated, control = perm[: len(perm) // 2], perm[len(perm) // 2:]
+p0 = y[top].mean()
+print(f"Top-risk group: {len(top)} customers (prob ≥ {best.cutoff:.2f}), churn rate {p0:.1%}")
+print(f"Randomised: treated {len(treated)}, control {len(control)}")
+
+# 2) No offer was actually sent in this data, so the 'treated' arm got nothing: this shows what a NULL result looks like
+ct, cc = y[treated].sum(), y[control].sum()
+z, pval = proportions_ztest([ct, cc], [len(treated), len(control)])
+lo, hi = confint_proportions_2indep(ct, len(treated), cc, len(control))
+trial = pd.DataFrame([{'arm': 'Treated (offer)', 'customers': len(treated), 'churned': int(ct), 'churn rate': round(ct / len(treated), 3)},
+                      {'arm': 'Control (no offer)', 'customers': len(control), 'churned': int(cc), 'churn rate': round(cc / len(control), 3)}]).set_index('arm')
+display(trial)
+print(f"Difference (treated − control) = {ct/len(treated) - cc/len(control):+.1%}, 95% CI {lo:+.1%} to {hi:+.1%}, p = {pval:.2f}")
+print("→ No detectable effect (p > 0.05). But see the power check below: 'no detectable effect' ≠ 'no effect'.")
+R_C4_TRIAL = dict(n_top=int(len(top)), p0=float(p0), treated=int(len(treated)), control=int(len(control)),
+                  churn_t=float(ct/len(treated)), churn_c=float(cc/len(control)), p=float(pval), ci=[float(lo), float(hi)])
+'''),
+('code', r'''
+# 3) Power caveat: how big must the effect (or the trial) be to see it?
+power = NormalIndPower()
+n_arm = len(treated)
+rows = []
+for s in (0.05, 0.10, 0.20, 0.30):               # share of churners the offer saves
+    p1 = p0 * (1 - s)
+    h = proportion_effectsize(p0, p1)
+    pw = power.power(effect_size=h, nobs1=n_arm, alpha=0.05, ratio=len(control) / n_arm)
+    need = power.solve_power(effect_size=h, power=0.8, alpha=0.05, ratio=1.0)
+    rows.append({'offer saves': f'{s:.0%} of churners', 'control churn': f'{p0:.1%}', 'treated churn': f'{p1:.1%}',
+                 f'power with {n_arm} per arm': f'{pw:.0%}', 'customers needed per arm (80% power)': int(np.ceil(need))})
+pw_tab = pd.DataFrame(rows)
+R_C4_POWER = pw_tab.to_dict('records')
+display(pw_tab)
+
+# Smallest effect this trial could reliably detect (80% power)
+h_min = power.solve_power(nobs1=n_arm, power=0.8, alpha=0.05, ratio=len(control) / n_arm)
+p1_min = np.sin(np.arcsin(np.sqrt(p0)) - h_min / 2) ** 2
+R_C4_MDE = dict(h=float(h_min), p1=float(p1_min), saves=float(1 - p1_min / p0))
+print(f"With {n_arm} per arm, the trial only reliably detects a drop from {p0:.1%} to {p1_min:.1%} churn "
+      f"(the offer saving ≥ {1 - p1_min/p0:.0%} of churners).")
+'''),
+('code', r'''
+# 4) Simulation: if the offer REALLY saved X% of churners, how often would this trial say so?
+def simulate(save_rate, n_sims=2000, seed=0):
+    rng = np.random.default_rng(seed); hits = 0
+    for _ in range(n_sims):
+        perm = rng.permutation(top); t, c = perm[: len(perm) // 2], perm[len(perm) // 2:]
+        yt = y[t] & (rng.random(len(t)) >= save_rate)          # each treated churner stays with prob save_rate
+        _, pv = proportions_ztest([yt.sum(), y[c].sum()], [len(t), len(c)])
+        hits += (pv < 0.05) and (yt.mean() < y[c].mean())
+    return hits / n_sims
+
+sim = pd.DataFrame([{'true effect: offer saves': f'{s:.0%} of churners', 'share of trials that detect it': f'{simulate(s):.0%}'}
+                    for s in (0.0, 0.05, 0.10, 0.20, 0.30)])
+R_C4_SIM = sim.to_dict('records')
+display(sim)
+'''),
+]
+
+CELLS += [
+('code', r'''
+# Power vs trial size: why a ~100-per-arm trial can miss a real, profitable effect
+ns = np.arange(25, 1301, 25)
+fig, ax = plt.subplots(figsize=(10, 3.6))
+for s, col in [(0.10, '#D62728'), (0.20, '#FF7F0E'), (0.30, '#2CA02C')]:
+    h = proportion_effectsize(p0, p0 * (1 - s))
+    ax.plot(ns, [power.power(effect_size=h, nobs1=n, alpha=0.05) for n in ns], color=col, label=f'offer saves {s:.0%} of churners')
+ax.axhline(0.8, color='grey', ls='--', lw=.8); ax.axvline(n_arm, color='black', ls=':', label=f'this trial: {n_arm} per arm')
+ax.set_xlabel('Customers per arm'); ax.set_ylabel('Chance the trial detects the effect')
+ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f'{v:.0%}')); ax.grid(alpha=.3); ax.legend(loc='lower right')
+ax.set_title('Trial power: small trials miss realistic offer effects')
+plt.tight_layout(); plt.show()
+'''),
+('md', r'''
+---
+## Summary for marketing
+
+| Part | One-line answer |
+|---|---|
+| **C1** | The course code had 3 data bugs. Fixing them makes the model *correct* but barely changes kNN's AUC (0.767 → 0.770). Tuning k gives the real gain (→ 0.825). |
+| **C2** | Don't use the 0.50 default. At a 30% margin, $50 offer and 30% success, the best cutoff is **0.57** (+$3,397 per 1,408 customers, ≈ $17k for the whole base). The offer must work **≥ 22.5%** of the time to break even. |
+| **C3** | Seniors, customers without dependents and customers without a partner get **3.5–16× more false alarms** (gender is fine). Per flag the model is equally right for every group, but it is more suspicious of these groups. Use soft, opt-in offers and human review for senior flags, and monitor the gaps. |
+| **C4** | A ~100-per-arm trial on top-risk customers shows **no detectable effect** (p = 0.72), but it would miss a real 10% effect **78%** of the time. Size the trial first (~600 per arm for a 10% effect) before concluding that the offer doesn't work. |
+'''),
+]
