@@ -1,0 +1,11 @@
+# Course materials (NUS slides, notebooks, guides) are not part of this repo
+00.*/
+01.*/
+Day */
+# OS / editor / Orange temp files
+.DS_Store
+**/.DS_Store
+*.swp
+*.swp.p
+.*.swp.p
+__pycache__/

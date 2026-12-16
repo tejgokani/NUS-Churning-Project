@@ -1,0 +1,388 @@
+{
+ "R_C1": [
+  {
+   "Step": "Course code (before)",
+   "Features": 13,
+   "Accuracy (course split)": 0.758,
+   "AUC (course split)": 0.767,
+   "AUC mean of 10 splits": 0.767,
+   "AUC SD": 0.013
+  },
+  {
+   "Step": "+ Fix 1: TotalCharges as number",
+   "Features": 13,
+   "Accuracy (course split)": 0.761,
+   "AUC (course split)": 0.775,
+   "AUC mean of 10 splits": 0.762,
+   "AUC SD": 0.013
+  },
+  {
+   "Step": "+ Fix 2: keep InternetService etc.",
+   "Features": 19,
+   "Accuracy (course split)": 0.758,
+   "AUC (course split)": 0.779,
+   "AUC mean of 10 splits": 0.768,
+   "AUC SD": 0.015
+  },
+  {
+   "Step": "+ Fix 3: one-hot encoding",
+   "Features": 45,
+   "Accuracy (course split)": 0.761,
+   "AUC (course split)": 0.781,
+   "AUC mean of 10 splits": 0.77,
+   "AUC SD": 0.009
+  }
+ ],
+ "R_C1_K": [
+  {
+   "k": 5,
+   "AUC (course split)": 0.781,
+   "AUC mean of 10 splits": 0.77
+  },
+  {
+   "k": 15,
+   "AUC (course split)": 0.834,
+   "AUC mean of 10 splits": 0.813
+  },
+  {
+   "k": 25,
+   "AUC (course split)": 0.838,
+   "AUC mean of 10 splits": 0.823
+  },
+  {
+   "k": 50,
+   "AUC (course split)": 0.845,
+   "AUC mean of 10 splits": 0.825
+  },
+  {
+   "k": 100,
+   "AUC (course split)": 0.847,
+   "AUC mean of 10 splits": 0.826
+  }
+ ],
+ "R_C2": [
+  {
+   "Policy": "Target everyone",
+   "cutoff": 0.0,
+   "targeted": 1408.0,
+   "churners_reached": 374.0,
+   "false_alarms": 1034.0,
+   "value_saved": 29644.0,
+   "offer_spend": 70400.0,
+   "profit": -40756.0,
+   "breakeven_success": 0.712
+  },
+  {
+   "Policy": "Orange default cutoff 0.50",
+   "cutoff": 0.5,
+   "targeted": 272.0,
+   "churners_reached": 188.0,
+   "false_alarms": 84.0,
+   "value_saved": 16591.0,
+   "offer_spend": 13600.0,
+   "profit": 2991.0,
+   "breakeven_success": 0.246
+  },
+  {
+   "Policy": "Best cutoff 0.57",
+   "cutoff": 0.57,
+   "targeted": 205.0,
+   "churners_reached": 151.0,
+   "false_alarms": 54.0,
+   "value_saved": 13647.0,
+   "offer_spend": 10250.0,
+   "profit": 3397.0,
+   "breakeven_success": 0.225
+  }
+ ],
+ "R_C2_SENS": [
+  {
+   "margin": 30,
+   "success": 10,
+   "offer_cost": 25,
+   "best_cutoff": 0.72,
+   "max_profit": 105,
+   "targeted": 50
+  },
+  {
+   "margin": 30,
+   "success": 10,
+   "offer_cost": 50,
+   "best_cutoff": "none (lose money)",
+   "max_profit": 0,
+   "targeted": 0
+  },
+  {
+   "margin": 30,
+   "success": 10,
+   "offer_cost": 100,
+   "best_cutoff": "none (lose money)",
+   "max_profit": 0,
+   "targeted": 0
+  },
+  {
+   "margin": 30,
+   "success": 20,
+   "offer_cost": 25,
+   "best_cutoff": 0.47,
+   "max_profit": 4304,
+   "targeted": 312
+  },
+  {
+   "margin": 30,
+   "success": 20,
+   "offer_cost": 50,
+   "best_cutoff": 0.72,
+   "max_profit": 210,
+   "targeted": 50
+  },
+  {
+   "margin": 30,
+   "success": 20,
+   "offer_cost": 100,
+   "best_cutoff": "none (lose money)",
+   "max_profit": 0,
+   "targeted": 0
+  },
+  {
+   "margin": 30,
+   "success": 30,
+   "offer_cost": 25,
+   "best_cutoff": 0.32,
+   "max_profit": 11000,
+   "targeted": 491
+  },
+  {
+   "margin": 30,
+   "success": 30,
+   "offer_cost": 50,
+   "best_cutoff": 0.57,
+   "max_profit": 3397,
+   "targeted": 205
+  },
+  {
+   "margin": 30,
+   "success": 30,
+   "offer_cost": 100,
+   "best_cutoff": "none (lose money)",
+   "max_profit": 0,
+   "targeted": 0
+  },
+  {
+   "margin": 30,
+   "success": 40,
+   "offer_cost": 25,
+   "best_cutoff": 0.25,
+   "max_profit": 19283,
+   "targeted": 600
+  },
+  {
+   "margin": 30,
+   "success": 40,
+   "offer_cost": 50,
+   "best_cutoff": 0.47,
+   "max_profit": 8609,
+   "targeted": 312
+  },
+  {
+   "margin": 30,
+   "success": 40,
+   "offer_cost": 100,
+   "best_cutoff": 0.72,
+   "max_profit": 420,
+   "targeted": 50
+  },
+  {
+   "margin": 50,
+   "success": 10,
+   "offer_cost": 25,
+   "best_cutoff": 0.54,
+   "max_profit": 2559,
+   "targeted": 243
+  },
+  {
+   "margin": 50,
+   "success": 10,
+   "offer_cost": 50,
+   "best_cutoff": 0.78,
+   "max_profit": 4,
+   "targeted": 9
+  },
+  {
+   "margin": 50,
+   "success": 10,
+   "offer_cost": 100,
+   "best_cutoff": "none (lose money)",
+   "max_profit": 0,
+   "targeted": 0
+  },
+  {
+   "margin": 50,
+   "success": 20,
+   "offer_cost": 25,
+   "best_cutoff": 0.3,
+   "max_profit": 13588,
+   "targeted": 517
+  },
+  {
+   "margin": 50,
+   "success": 20,
+   "offer_cost": 50,
+   "best_cutoff": 0.54,
+   "max_profit": 5117,
+   "targeted": 243
+  },
+  {
+   "margin": 50,
+   "success": 20,
+   "offer_cost": 100,
+   "best_cutoff": 0.78,
+   "max_profit": 7,
+   "targeted": 9
+  },
+  {
+   "margin": 50,
+   "success": 30,
+   "offer_cost": 25,
+   "best_cutoff": 0.25,
+   "max_profit": 27854,
+   "targeted": 600
+  },
+  {
+   "margin": 50,
+   "success": 30,
+   "offer_cost": 50,
+   "best_cutoff": 0.47,
+   "max_profit": 14661,
+   "targeted": 312
+  },
+  {
+   "margin": 50,
+   "success": 30,
+   "offer_cost": 100,
+   "best_cutoff": 0.63,
+   "max_profit": 2597,
+   "targeted": 126
+  },
+  {
+   "margin": 50,
+   "success": 40,
+   "offer_cost": 25,
+   "best_cutoff": 0.19,
+   "max_profit": 42752,
+   "targeted": 698
+  },
+  {
+   "margin": 50,
+   "success": 40,
+   "offer_cost": 50,
+   "best_cutoff": 0.3,
+   "max_profit": 27176,
+   "targeted": 517
+  },
+  {
+   "margin": 50,
+   "success": 40,
+   "offer_cost": 100,
+   "best_cutoff": 0.54,
+   "max_profit": 10234,
+   "targeted": 243
+  },
+  {
+   "margin": 100,
+   "success": 10,
+   "offer_cost": 25,
+   "best_cutoff": 0.3,
+   "max_profit": 13588,
+   "targeted": 517
+  },
+  {
+   "margin": 100,
+   "success": 10,
+   "offer_cost": 50,
+   "best_cutoff": 0.54,
+   "max_profit": 5117,
+   "targeted": 243
+  },
+  {
+   "margin": 100,
+   "success": 10,
+   "offer_cost": 100,
+   "best_cutoff": 0.78,
+   "max_profit": 7,
+   "targeted": 9
+  },
+  {
+   "margin": 100,
+   "success": 20,
+   "offer_cost": 25,
+   "best_cutoff": 0.19,
+   "max_profit": 42752,
+   "targeted": 698
+  },
+  {
+   "margin": 100,
+   "success": 20,
+   "offer_cost": 50,
+   "best_cutoff": 0.3,
+   "max_profit": 27176,
+   "targeted": 517
+  },
+  {
+   "margin": 100,
+   "success": 20,
+   "offer_cost": 100,
+   "best_cutoff": 0.54,
+   "max_profit": 10234,
+   "targeted": 243
+  },
+  {
+   "margin": 100,
+   "success": 30,
+   "offer_cost": 25,
+   "best_cutoff": 0.19,
+   "max_profit": 72853,
+   "targeted": 698
+  },
+  {
+   "margin": 100,
+   "success": 30,
+   "offer_cost": 50,
+   "best_cutoff": 0.25,
+   "max_profit": 55707,
+   "targeted": 600
+  },
+  {
+   "margin": 100,
+   "success": 30,
+   "offer_cost": 100,
+   "best_cutoff": 0.47,
+   "max_profit": 29322,
+   "targeted": 312
+  },
+  {
+   "margin": 100,
+   "success": 40,
+   "offer_cost": 25,
+   "best_cutoff": 0.07,
+   "max_profit": 104355,
+   "targeted": 998
+  },
+  {
+   "margin": 100,
+   "success": 40,
+   "offer_cost": 50,
+   "best_cutoff": 0.19,
+   "max_profit": 85504,
+   "targeted": 698
+  },
+  {
+   "margin": 100,
+   "success": 40,
+   "offer_cost": 100,
+   "best_cutoff": 0.3,
+   "max_profit": 54352,
+   "targeted": 517
+  }
+ ]
+}
