@@ -17,7 +17,11 @@ Each part starts with a **WHY / HOW / OUTCOME** cell.
 
 **⚠ Fairness flag:** four columns describe the person, not the service. SeniorCitizen (churn 41.7% vs 23.6%) and gender (26.9% vs 26.2%) are protected traits. Dependents (31.3% vs 15.5%) and Partner (33.0% vs 19.7%) are family status. Dependents is also a **proxy for age** (only 8% of seniors have dependents vs 34% of non-seniors). They stay in the model and are measured in C3.
 
-**To run in Colab:** *Runtime → Run all*. If `churn.csv` or `o5_test_predictions.csv` isn't uploaded yet, the notebook asks you to upload it (both are in the GitHub repo: `Project/churn.csv` and `Final Churn Project/o5_test_predictions.csv`).
+**To run in Colab:** open this notebook from the **NUS Churning Project** folder in Google Drive, then *Runtime → Run all*. The first cell asks once for permission to read your Drive, then loads both files straight from the folder:
+* `NUS Churning Project/Project/churn.csv`
+* `NUS Churning Project/Final Churn Project/o5_test_predictions.csv`
+
+No upload is needed. If the folder is renamed, change `PROJECT_FOLDER` in the first code cell.
 '''),
 ('code', r'''
 import os, numpy as np, pandas as pd
@@ -27,31 +31,36 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from sklearn.metrics import accuracy_score, roc_auc_score
 
-import glob, fnmatch
+import glob
 
-def find_data(name, pattern):
-    """Find a data file locally or in Colab; in Colab, ask for an upload if it isn't there yet."""
-    places = [name, f'/content/{name}', f'../Project/{name}', f'Project/{name}', f'../{name}',
-              f'/content/drive/MyDrive/{name}']
-    for path in places:
+# ── Data location ─────────────────────────────────────────────────────────────
+# In Colab the data is read straight from Google Drive (you approve access once).
+# Change PROJECT_FOLDER if the Drive folder is renamed or moved.
+PROJECT_FOLDER = '/content/drive/MyDrive/NUS Churning Project'
+DRIVE_PATHS = {'churn.csv': f'{PROJECT_FOLDER}/Project/churn.csv',
+               'o5_test_predictions.csv': f'{PROJECT_FOLDER}/Final Churn Project/o5_test_predictions.csv'}
+
+try:
+    from google.colab import drive                       # only exists inside Colab
+    drive.mount('/content/drive')
+    IN_COLAB = True
+except ImportError:
+    IN_COLAB = False                                     # running locally: use the project folder
+
+def find_data(name):
+    """Return the path of a data file: Google Drive in Colab, the project folder locally."""
+    for path in (DRIVE_PATHS[name], name, f'../Project/{name}', f'Project/{name}', f'/content/{name}'):
         if os.path.exists(path):
             return path
-    for root in ('.', '..', '/content'):                     # e.g. 'churn (1).csv' or a sub-folder
-        hits = sorted(glob.glob(os.path.join(root, '**', pattern), recursive=True))
+    if IN_COLAB:   # folder renamed or moved: search only folders with "churn" in the name, never the whole Drive
+        hits = glob.glob(f'/content/drive/MyDrive/*[Cc]hurn*/**/{name}', recursive=True)[:1] \
+            or glob.glob(f'/content/drive/MyDrive/*/{name}')[:1]
         if hits:
             return hits[0]
-    try:
-        from google.colab import files                       # running in Colab: upload it now
-        print(f"Please upload {name}")
-        uploaded = files.upload()
-        match = [f for f in uploaded if fnmatch.fnmatch(f, pattern)]
-        if match:
-            return match[0]
-    except ImportError:
-        pass
-    raise FileNotFoundError(f"{name} not found: upload it to Colab (Files panel) or place it next to this notebook.")
+    raise FileNotFoundError(f"{name} not found. Expected it at {DRIVE_PATHS[name]}: "
+                            "check the folder name in Google Drive or set PROJECT_FOLDER above.")
 
-DATA = find_data('churn.csv', 'churn*.csv')
+DATA = find_data('churn.csv')
 raw = pd.read_csv(DATA)
 print(f"Loaded {DATA}: {raw.shape[0]:,} rows x {raw.shape[1]} columns; churn rate {(raw.Churn=='Yes').mean():.1%}")
 '''),
@@ -178,7 +187,7 @@ Base assumptions (labelled, easy to change): **margin 30% of the bill, 12-month 
 '''),
 ('code', r'''
 # The chosen model's TEST predictions, exported from Orange (O5 Predictions → Save Data)
-preds = pd.read_csv(find_data('o5_test_predictions.csv', 'o5_test_predictions*.csv'))
+preds = pd.read_csv(find_data('o5_test_predictions.csv'))
 y    = (preds['Churn'] == 'Yes').values                    # did the customer actually churn?
 prob = preds['O4 Logistic Regression (Yes)'].values        # model's churn probability
 bill = preds['MonthlyCharges'].values
