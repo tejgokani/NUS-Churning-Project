@@ -6,7 +6,7 @@
 Data: 7,043 telecom customers (`Project/churn.csv`), of whom **1,869 (26.5%) churned**.
 Built with **Orange** (visual workflow) and **Python/Colab**, using only methods from the NUS course slides.
 
-> **Status:** complete. Orange workflow O1–O6, a fairness flag, and Colab C1–C4 (course-code bugs, profit by cutoff, fairness, trial design).
+> **Status:** complete. Orange workflow O1–O6, a fairness flag, and Colab C1–C4 (data preparation and tuning check, profit by cutoff, fairness, trial design).
 
 ---
 

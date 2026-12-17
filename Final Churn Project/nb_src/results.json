@@ -1,63 +1,54 @@
 {
  "R_C1": [
   {
-   "Step": "Course code (before)",
-   "Features": 13,
-   "Accuracy (course split)": 0.758,
-   "AUC (course split)": 0.767,
-   "AUC mean of 10 splits": 0.767,
+   "Preparation": "Simplest: number codes for every text column",
+   "Input columns": 19,
+   "AUC (mean of 10 splits)": 0.761,
+   "AUC SD": 0.012
+  },
+  {
+   "Preparation": "+ skip TotalCharges (Orange O1)",
+   "Input columns": 18,
+   "AUC (mean of 10 splits)": 0.759,
    "AUC SD": 0.013
   },
   {
-   "Step": "+ Fix 1: TotalCharges as number",
-   "Features": 13,
-   "Accuracy (course split)": 0.761,
-   "AUC (course split)": 0.775,
-   "AUC mean of 10 splits": 0.762,
-   "AUC SD": 0.013
+   "Preparation": "+ one-hot encode categories (Orange O4)",
+   "Input columns": 44,
+   "AUC (mean of 10 splits)": 0.764,
+   "AUC SD": 0.01
   },
   {
-   "Step": "+ Fix 2: keep InternetService etc.",
-   "Features": 19,
-   "Accuracy (course split)": 0.758,
-   "AUC (course split)": 0.779,
-   "AUC mean of 10 splits": 0.768,
-   "AUC SD": 0.015
-  },
-  {
-   "Step": "+ Fix 3: one-hot encoding",
-   "Features": 45,
-   "Accuracy (course split)": 0.761,
-   "AUC (course split)": 0.781,
-   "AUC mean of 10 splits": 0.77,
-   "AUC SD": 0.009
+   "Preparation": "Check: same, but InternetService removed",
+   "Input columns": 41,
+   "AUC (mean of 10 splits)": 0.76,
+   "AUC SD": 0.011
   }
  ],
+ "R_C1_TEXT": {
+  "cols": 6575,
+  "auc": 0.6042880208736986
+ },
  "R_C1_K": [
   {
    "k": 5,
-   "AUC (course split)": 0.781,
-   "AUC mean of 10 splits": 0.77
+   "AUC (mean of 10 splits)": 0.764
   },
   {
    "k": 15,
-   "AUC (course split)": 0.834,
-   "AUC mean of 10 splits": 0.813
+   "AUC (mean of 10 splits)": 0.808
   },
   {
    "k": 25,
-   "AUC (course split)": 0.838,
-   "AUC mean of 10 splits": 0.823
+   "AUC (mean of 10 splits)": 0.819
   },
   {
    "k": 50,
-   "AUC (course split)": 0.845,
-   "AUC mean of 10 splits": 0.825
+   "AUC (mean of 10 splits)": 0.822
   },
   {
    "k": 100,
-   "AUC (course split)": 0.847,
-   "AUC mean of 10 splits": 0.826
+   "AUC (mean of 10 splits)": 0.823
   }
  ],
  "R_C2": [

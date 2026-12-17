@@ -6,7 +6,7 @@ This notebook supports the Orange workflow (`churn_final.ows`) with four checks 
 
 | Part | Question |
 |---|---|
-| **C1** | What is wrong with the course's Day 2 churn code, and how much do the fixes change AUC? |
+| **C1** | How much do the data preparation choices and model tuning each add to the score? |
 | **C2** | Which probability cutoff makes the most profit, and how often must a retention offer work to break even? |
 | **C3** | Is the model fair across the four personal columns: **SeniorCitizen** (age, the main check), **gender**, **Dependents** (also a proxy for age) and **Partner**? We compare the false-positive rate and catch rate by group. |
 | **C4** | What would an Orange Belgium-style trial show (top-risk treated vs control)? |
@@ -57,97 +57,98 @@ print(f"Loaded {DATA}: {raw.shape[0]:,} rows x {raw.shape[1]} columns; churn rat
 '''),
 ('md', r'''
 ---
-## C1 · Three bugs in the course's Day 2 churn code
+## C1 · Data preparation and tuning: what actually moves the score?
 
-**WHY:** Day 2 Part 1 (`2_Supervised_Code.ipynb`) builds a kNN churn model on the same `churn.csv`. Its data preparation has three mistakes that our Orange workflow avoids (O1: skip TotalCharges; O4: keep InternetService, one-hot encode, judge on AUC). Here we measure what each mistake actually costs.
+**WHY:** The Orange workflow makes three preparation choices: **skip TotalCharges** (O1), **keep every service column** and **one-hot encode the categories** (O4). It also **tunes each model on validation data** (O4). Here we check, with a simple kNN model, how much each of these choices is worth. That way we know the final scores rest on sound preparation, and we know which step drives them.
 
-**HOW:** We copy the course pipeline exactly (map Churn to 1/0 → drop 7 columns → LabelEncoder → `fillna(mean)` → 80/20 split, `random_state=42` → StandardScaler → kNN, k = 5), then switch on the fixes one at a time, cumulatively:
+**HOW:**
+1. Look at the three columns behind the choices: TotalCharges, Contract and InternetService.
+2. Start from the simplest preparation: every text column becomes a number code (Contract → 0/1/2, and so on). Then add Orange's choices one at a time.
+3. Check what is lost if InternetService is removed.
+4. Tune k, the number of neighbours.
 
-| Fix | Bug in the course code | Fix applied |
-|---|---|---|
-| 1 | `TotalCharges` is text (11 blank values), so `LabelEncoder` turns about 6,500 amounts into arbitrary alphabetical codes, and `fillna` does nothing | Convert to a number; blanks → 0 (all 11 have tenure 0) |
-| 2 | `InternetService` (only 3 values, #4 in our Orange Rank) is dropped as having "too many categories", along with 5 other columns | Keep every column except `customerID` |
-| 3 | `LabelEncoder` gives nominal categories a fake order (Contract 0/1/2, PaymentMethod 0–3), which kNN then measures as distance | One-hot encode instead |
+Each version is scored with **AUC**, which isn't fooled by the 26.5% / 73.5% class split, averaged over **10 random stratified 80/20 splits**, so one lucky split can't decide the result.
 
-The course reports **accuracy only**. We add **AUC**, which isn't fooled by the 26.5% / 73.5% class split. Because one split can be lucky, we repeat everything on 10 random splits.
-
-**OUTCOME:** On the course's own split, AUC rises **0.767 → 0.775 → 0.779 → 0.781** as the fixes are added. Averaged over 10 splits, though, the change is **0.767 → 0.770**, smaller than the split-to-split noise (SD ≈ 0.013). So the fixes make the pipeline *correct* but barely change kNN's score. The big gain comes from tuning, not bug-fixing: **k = 5 → k = 50 lifts AUC to 0.825** on average (0.845 on the course split), and it levels off after that (k = 100: 0.826). That is in line with our tuned Orange kNN (k = 50: 0.836 validation / 0.830 test). Lesson: fix the data so the model means something, then tune it on validation and judge it with AUC.
+**OUTCOME:**
+* **TotalCharges** is stored as text, has 11 blanks, and is almost exactly tenure × MonthlyCharges (r = 0.9996). Skipping it loses nothing (AUC 0.761 → 0.759, well within the split-to-split noise of ±0.012).
+* **One-hot encoding** removes the fake order in the number codes: 0.759 → **0.764**. It must come *after* TotalCharges is handled. One-hot encoding TotalCharges while it's still text creates **6,575 columns** and AUC drops to **0.604**.
+* **InternetService** carries real signal (fiber 41.9% churn vs none 7.4%). Removing it lowers AUC to 0.760.
+* **Tuning is the big lever:** k = 5 → 50 lifts AUC from **0.764 to 0.822** (+0.058, about 10× any preparation step), and it levels off after that (k = 100: 0.823). This matches the tuned Orange kNN (k = 50: 0.836 validation, 0.830 test).
+* **Lesson:** prepare the data so the inputs mean what they say, then tune on validation and judge with AUC. Preparation makes the model *trustworthy*; tuning makes it *good*.
 '''),
 ('code', r'''
-# Evidence for each bug, straight from the raw data
+# The three columns behind Orange's preparation choices
 tc = raw['TotalCharges']
-print("Bug 1: TotalCharges dtype =", tc.dtype, "| blank strings:", (tc.str.strip() == '').sum(),
-      "| NaN values seen by fillna:", tc.isna().sum())
-codes = LabelEncoder().fit(tc).classes_
-print("        LabelEncoder order (first 5 codes):", list(codes[:5]), " ← text order, not money order")
-print("Bug 2: InternetService has", raw.InternetService.nunique(), "values:", sorted(raw.InternetService.unique()),
-      "| churn rate by value:", raw.groupby('InternetService').Churn.apply(lambda s: f"{(s=='Yes').mean():.1%}").to_dict())
-print("Bug 3: Contract label codes:", dict(enumerate(LabelEncoder().fit(raw.Contract).classes_)))
-print("        PaymentMethod label codes:", dict(enumerate(LabelEncoder().fit(raw.PaymentMethod).classes_)))
+tc_num = pd.to_numeric(tc, errors='coerce')
+print(f"TotalCharges: stored as text ({tc.dtype}), {(tc.str.strip() == '').sum()} blank values, "
+      f"correlation with tenure × MonthlyCharges = {tc_num.corr(raw.tenure * raw.MonthlyCharges):.4f}"
+      "  → it repeats information we already have, so Orange skips it")
+print("Contract: number codes would be", dict(enumerate(sorted(raw.Contract.unique()))),
+      " → codes imply an order and distance that don't exist, so Orange one-hot encodes")
+print("InternetService churn rate:", raw.groupby('InternetService').Churn.apply(lambda s: f"{(s=='Yes').mean():.1%}").to_dict(),
+      " → a strong signal, so Orange keeps it")
 '''),
 ('code', r'''
-COURSE_DROP = ['customerID', 'gender', 'PhoneService', 'MultipleLines', 'InternetService', 'StreamingTV', 'StreamingMovies']
-
-def course_pipeline(fix1=False, fix2=False, fix3=False):
-    """The Day 2 churn preparation, with optional fixes. Returns X, y."""
-    d = raw.copy()
-    d['Churn'] = d['Churn'].map({'Yes': 1, 'No': 0})
-    if fix1:   # TotalCharges as a real number
-        d['TotalCharges'] = pd.to_numeric(d['TotalCharges'], errors='coerce').fillna(0)
-    d = d.drop(columns=['customerID'] if fix2 else COURSE_DROP)
-    cat = list(d.select_dtypes(exclude=['int', 'float']).columns)
-    if fix3:   # one-hot instead of label codes
+def prepare(totalcharges='text', onehot=False, drop=()):
+    """Turn the raw table into model inputs. Returns X, y."""
+    d = raw.drop(columns=['customerID', *drop]).copy()
+    d['Churn'] = (d['Churn'] == 'Yes').astype(int)
+    if totalcharges == 'skip':
+        d = d.drop(columns=['TotalCharges'])
+    cat = [c for c in d.columns if d[c].dtype == object]
+    if onehot:
         d = pd.get_dummies(d, columns=cat, dtype=float)
     else:
-        le = LabelEncoder()
-        d[cat] = d[cat].apply(lambda col: le.fit_transform(col))
-    d = d.fillna(d.mean())
+        for c in cat:
+            d[c] = LabelEncoder().fit_transform(d[c])
     return d.drop(columns=['Churn']), d['Churn']
 
-def knn_scores(X, y, seed=42, k=5):
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=seed)
-    sc = StandardScaler(); X_tr = sc.fit_transform(X_tr); X_te = sc.transform(X_te)
-    m = KNeighborsClassifier(n_neighbors=k).fit(X_tr, y_tr)
-    return accuracy_score(y_te, m.predict(X_te)), roc_auc_score(y_te, m.predict_proba(X_te)[:, 1])
+def knn_auc(X, y, k=5, splits=10):
+    """Mean and SD of kNN AUC over random stratified 80/20 splits."""
+    aucs = []
+    for s in range(splits):
+        X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=s, stratify=y)
+        sc = StandardScaler().fit(X_tr)
+        m = KNeighborsClassifier(n_neighbors=k).fit(sc.transform(X_tr), y_tr)
+        aucs.append(roc_auc_score(y_te, m.predict_proba(sc.transform(X_te))[:, 1]))
+    return np.mean(aucs), np.std(aucs)
 
-STEPS = [('Course code (before)', dict()),
-         ('+ Fix 1: TotalCharges as number', dict(fix1=True)),
-         ('+ Fix 2: keep InternetService etc.', dict(fix1=True, fix2=True)),
-         ('+ Fix 3: one-hot encoding', dict(fix1=True, fix2=True, fix3=True))]
-
+STEPS = [('Simplest: number codes for every text column', dict()),
+         ('+ skip TotalCharges (Orange O1)', dict(totalcharges='skip')),
+         ('+ one-hot encode categories (Orange O4)', dict(totalcharges='skip', onehot=True)),
+         ('Check: same, but InternetService removed', dict(totalcharges='skip', onehot=True, drop=('InternetService',)))]
 rows = []
-for name, fx in STEPS:
-    X, y = course_pipeline(**fx)
-    acc, auc = knn_scores(X, y)                                   # the course split (random_state=42)
-    aucs = [knn_scores(X, y, seed=s)[1] for s in range(10)]        # 10 different splits
-    rows.append({'Step': name, 'Features': X.shape[1], 'Accuracy (course split)': round(acc, 3),
-                 'AUC (course split)': round(auc, 3), 'AUC mean of 10 splits': round(np.mean(aucs), 3),
-                 'AUC SD': round(np.std(aucs), 3)})
+for name, kw in STEPS:
+    X, y = prepare(**kw)
+    m, sd = knn_auc(X, y)
+    rows.append({'Preparation': name, 'Input columns': X.shape[1], 'AUC (mean of 10 splits)': round(m, 3), 'AUC SD': round(sd, 3)})
 c1 = pd.DataFrame(rows)
 R_C1 = c1.to_dict('records')
 display(c1)
-'''),
-('code', r'''
-# Fix 3 on its own: one-hot WITHOUT fixing TotalCharges explodes it into thousands of columns
-X_bad, y_bad = course_pipeline(fix3=True)
-print(f"One-hot with TotalCharges still text: {X_bad.shape[1]:,} columns, AUC = {knn_scores(X_bad, y_bad)[1]:.3f}")
-print("→ The fixes depend on each other: TotalCharges must be a number before one-hot encoding.")
-'''),
-('code', r'''
-# Bonus: the biggest lever is not a bug, it's the untuned k = 5
-X, y = course_pipeline(fix1=True, fix2=True, fix3=True)
-bonus = pd.DataFrame([{'k': k, 'AUC (course split)': round(knn_scores(X, y, k=k)[1], 3),
-                       'AUC mean of 10 splits': round(np.mean([knn_scores(X, y, seed=s, k=k)[1] for s in range(10)]), 3)}
-                      for k in (5, 15, 25, 50, 100)])
-R_C1_K = bonus.to_dict('records')
-display(bonus)
 
-fig, ax = plt.subplots(1, 2, figsize=(11, 3.6))
-ax[0].bar(range(4), c1['AUC mean of 10 splits'], yerr=c1['AUC SD'], color=['#999999', '#1F77B4', '#1F77B4', '#1F77B4'], capsize=4)
-ax[0].scatter(range(4), c1['AUC (course split)'], color='#D62728', zorder=3, label='course split (seed 42)')
-ax[0].set_xticks(range(4)); ax[0].set_xticklabels(['Before', '+Fix 1', '+Fix 1-2', '+Fix 1-3']); ax[0].set_ylim(0.70, 0.86)
-ax[0].set_ylabel('kNN AUC (k = 5)'); ax[0].set_title('The 3 fixes: correct, but a small gain'); ax[0].legend(loc='lower right')
-ax[1].plot(bonus['k'], bonus['AUC mean of 10 splits'], marker='o', color='#FF7F0E')
+# Order matters: one-hot encoding TotalCharges while it is still text turns every amount into its own column
+X_txt, y_txt = prepare(onehot=True)
+R_C1_TEXT = dict(cols=int(X_txt.shape[1]), auc=float(knn_auc(X_txt, y_txt)[0]))
+print(f"One-hot with TotalCharges left as text: {X_txt.shape[1]:,} columns, AUC = {R_C1_TEXT['auc']:.3f}"
+      "  → TotalCharges has to be handled before encoding")
+'''),
+('code', r'''
+# Tuning: the number of neighbours k (Orange O4 tuned kNN the same way, on validation data)
+X, y = prepare(totalcharges='skip', onehot=True)
+tune = pd.DataFrame([{'k': k, 'AUC (mean of 10 splits)': round(knn_auc(X, y, k=k)[0], 3)} for k in (5, 15, 25, 50, 100)])
+R_C1_K = tune.to_dict('records')
+display(tune)
+
+fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
+labels = ['Simplest', '+ skip\nTotalCharges', '+ one-hot', 'one-hot,\nno InternetService']
+ax[0].bar(range(len(c1)), c1['AUC (mean of 10 splits)'], color=['#999999', '#1F77B4', '#1F77B4', '#D62728'])
+for i, v in enumerate(c1['AUC (mean of 10 splits)']):
+    ax[0].text(i, v + 0.003, f'{v:.3f}', ha='center', fontsize=9)
+ax[0].set_xticks(range(len(c1))); ax[0].set_xticklabels(labels, fontsize=8.5); ax[0].set_ylim(0.70, 0.86)
+ax[0].set_ylabel('kNN AUC (k = 5)'); ax[0].set_title('Preparation steps: small changes')
+ax[1].plot(tune['k'], tune['AUC (mean of 10 splits)'], marker='o', color='#FF7F0E')
+for k, v in zip(tune['k'], tune['AUC (mean of 10 splits)']):
+    ax[1].annotate(f'{v:.3f}', (k, v), textcoords='offset points', xytext=(0, 7), ha='center', fontsize=9)
 ax[1].set_xlabel('k (neighbours)'); ax[1].set_ylabel('AUC, mean of 10 splits'); ax[1].set_ylim(0.70, 0.86)
 ax[1].set_title('Tuning k is the big lever'); ax[1].grid(alpha=.3)
 plt.tight_layout(); plt.show()
@@ -457,7 +458,7 @@ plt.tight_layout(); plt.show()
 
 | Part | One-line answer |
 |---|---|
-| **C1** | The course code had 3 data bugs. Fixing them makes the model *correct* but barely changes kNN's AUC (0.767 → 0.770). Tuning k gives the real gain (→ 0.825). |
+| **C1** | Orange's preparation choices (skip TotalCharges, one-hot, keep InternetService) make the inputs sound but move kNN's AUC only slightly (0.761 → 0.764). Tuning k gives the real gain (→ 0.822). |
 | **C2** | Don't use the 0.50 default. At a 30% margin, $50 offer and 30% success, the best cutoff is **0.57** (+$3,397 per 1,408 customers, ≈ $17k for the whole base). The offer must work **≥ 22.5%** of the time to break even. |
 | **C3** | Seniors, customers without dependents and customers without a partner get **3.5–16× more false alarms** (gender is fine). Per flag the model is equally right for every group, but it is more suspicious of these groups. Use soft, opt-in offers and human review for senior flags, and monitor the gaps. |
 | **C4** | A ~100-per-arm trial on top-risk customers shows **no detectable effect** (p = 0.72), but it would miss a real 10% effect **78%** of the time. Size the trial first (~600 per arm for a 10% effect) before concluding that the offer doesn't work. |
