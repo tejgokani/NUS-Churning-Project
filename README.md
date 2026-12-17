@@ -91,6 +91,7 @@ The data is one snapshot. It shows patterns, not causes.
 | `Final Churn Project/churn_final.ows` | Orange workflow (open in Orange 3), with colour-coded WHY / HOW / OUTCOME notes per group |
 | `Final Churn Project/churn_colab.ipynb` | Colab notebook (C1–C4), saved with outputs, ending in a one-table summary |
 | `Final Churn Project/Churn_Project_Guide.pdf` | **Plain-language guide** to every method and result, with tough FAQs per section (start here for the presentation) |
+| `Final Churn Project/tech_summary.md` | One-page summary of the technical side: pipeline, models, tuning, cutoff, fairness, trial |
 | `Final Churn Project/o5_test_predictions.csv` | Churn probability for each of the 1,408 test customers from the chosen model, exported from Orange |
 | `Final Churn Project/screenshots/` | All charts and canvas screenshots. `FULL_workflow.png` is the whole workflow; `archive_removed_widgets/` holds charts from widgets later removed |
 | `Final Churn Project/nb_src/` | Source used to build and run the notebook (`cells.py`, `build_notebook.py`) |
