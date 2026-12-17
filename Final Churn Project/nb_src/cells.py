@@ -173,15 +173,15 @@ CELLS += [
 
 **HOW:** We use the 1,408 TEST predictions from the chosen Logistic Regression (O5, exported from Orange).
 Profit = success rate × Σ (bill × margin × 12 months) over targeted *real* churners − offer cost × number targeted.
-Base assumptions (labelled, easy to change): **margin 30% of the bill, 12-month horizon, $50 offer, 30% success rate.** We try every cutoff from 0.05 to 0.95. The **break-even success rate** is offer spend ÷ margin at stake among the targeted churners, i.e. how often the offer must work just to cover its cost. Then a sensitivity grid varies margin, success rate and offer cost.
+Base assumptions (labelled, easy to change): **margin 30% of the bill, 12-month horizon, \$50 offer, 30% success rate.** We try every cutoff from 0.05 to 0.95. The **break-even success rate** is offer spend ÷ margin at stake among the targeted churners, i.e. how often the offer must work just to cover its cost. Then a sensitivity grid varies margin, success rate and offer cost.
 
 **OUTCOME:**
-* **Targeting everyone loses $40,756**: 1,034 of the 1,408 offers go to customers who were staying anyway.
-* **Orange's default 0.50 cutoff makes $2,991** (272 targeted, 188 churners reached).
-* **The best cutoff, 0.57, makes $3,397**: 14% more, with 25% fewer offers (205 targeted, 151 churners, 54 false alarms).
+* **Targeting everyone loses \$40,756**: 1,034 of the 1,408 offers go to customers who were staying anyway.
+* **Orange's default 0.50 cutoff makes \$2,991** (272 targeted, 188 churners reached).
+* **The best cutoff, 0.57, makes \$3,397**: 14% more, with 25% fewer offers (205 targeted, 151 churners, 54 false alarms).
 * **Break-even success rate:** 22.5% at the best cutoff (24.6% at 0.50, 71.2% if we target everyone). The offer must keep at least about **1 in 4.5** targeted churners for the campaign to pay.
-* **The assumptions drive the answer.** At a 30% margin, if the offer works only 10% of the time, or costs $100 at 30% success, **no cutoff makes money**. At a 50% margin and 30% success, the best cutoff drops to 0.47 and profit rises to $14,661. The more a saved customer is worth, the lower (more generous) the cutoff.
-* The TEST set is 20% of customers, so the whole base is roughly **×5** (base case ≈ $17k).
+* **The assumptions drive the answer.** At a 30% margin, if the offer works only 10% of the time, or costs \$100 at 30% success, **no cutoff makes money**. At a 50% margin and 30% success, the best cutoff drops to 0.47 and profit rises to \$14,661. The more a saved customer is worth, the lower (more generous) the cutoff.
+* The TEST set is 20% of customers, so the whole base is roughly **×5** (base case ≈ \$17k).
 
 **Lesson:** the model's job is to *rank* customers by risk (AUC 0.847). The *cutoff* is a business decision made from margin, offer cost and success rate, and it should be re-checked when those change.
 '''),
@@ -221,7 +221,8 @@ summary = pd.DataFrame([dict(Policy='Target everyone', **everyone),
                         dict(Policy="Orange default cutoff 0.50", **default.to_dict()),
                         dict(Policy=f"Best cutoff {best.cutoff:.2f}", **best.to_dict())]).set_index('Policy')
 R_C2 = summary.reset_index().to_dict('records')
-display(summary[['targeted', 'churners_reached', 'false_alarms', 'value_saved', 'offer_spend', 'profit', 'breakeven_success']])
+cols = ['targeted', 'churners_reached', 'false_alarms', 'value_saved', 'offer_spend', 'profit']
+display(summary[cols + ['breakeven_success']].astype({c: int for c in cols}))
 '''),
 ('code', r'''
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
@@ -277,7 +278,7 @@ An FPR ratio above 1.25 between two groups = **FLAG**. Then a **mitigation test*
 * **Seniors:** 18.1% of senior stayers are wrongly flagged vs 3.4% of non-seniors (**5.3×**; 3.7× at 0.50). The 95% intervals don't overlap (12.4–25.7% vs 2.4–4.8%), so this is real, not noise.
 * **No dependents:** 7.9% vs 0.5% (**15.8×**). **No partner:** 8.4% vs 2.4% (**3.5×**). **Gender:** 5.7% vs 4.7% (1.2×, **ok**).
 * **Why:** these groups really do churn more (seniors 43.8% vs 23.3% in TEST), so the model scores them higher. **Precision is almost equal** (72.6% vs 74.4%): when the model flags a senior, it is right as often as for anyone else. So it is *equally trustworthy per flag* but *more suspicious of seniors*. When churn rates differ between groups, you cannot have equal precision *and* equal false-alarm rates at the same time; the business has to choose which one matters.
-* **Mitigation:** a senior cutoff of 0.74 equalises false alarms (3.1% vs 3.4%), but it catches only **20.2%** of senior churners instead of 61.6%, and profit falls from **$3,397 to $2,653 (−22%)**. A separate cutoff by age is itself age-based treatment, so it needs legal review.
+* **Mitigation:** a senior cutoff of 0.74 equalises false alarms (3.1% vs 3.4%), but it catches only **20.2%** of senior churners instead of 61.6%, and profit falls from **\$3,397 to \$2,653 (−22%)**. A separate cutoff by age is itself age-based treatment, so it needs legal review.
 * **Recommendation:** keep one cutoff, but make the *action* harmless for anyone wrongly flagged: soft, opt-in offers (no pressure calls), human review of senior flags, and track false-alarm rates by group in every campaign.
 '''),
 ('code', r'''
@@ -468,7 +469,7 @@ plt.tight_layout(); plt.show()
 | Part | One-line answer |
 |---|---|
 | **C1** | Orange's preparation choices (skip TotalCharges, one-hot, keep InternetService) make the inputs sound but move kNN's AUC only slightly (0.761 → 0.764). Tuning k gives the real gain (→ 0.822). |
-| **C2** | Don't use the 0.50 default. At a 30% margin, $50 offer and 30% success, the best cutoff is **0.57** (+$3,397 per 1,408 customers, ≈ $17k for the whole base). The offer must work **≥ 22.5%** of the time to break even. |
+| **C2** | Don't use the 0.50 default. At a 30% margin, \$50 offer and 30% success, the best cutoff is **0.57** (+\$3,397 per 1,408 customers, ≈ \$17k for the whole base). The offer must work **≥ 22.5%** of the time to break even. |
 | **C3** | Seniors, customers without dependents and customers without a partner get **3.5–16× more false alarms** (gender is fine). Per flag the model is equally right for every group, but it is more suspicious of these groups. Use soft, opt-in offers and human review for senior flags, and monitor the gaps. |
 | **C4** | A ~100-per-arm trial on top-risk customers shows **no detectable effect** (p = 0.72), but it would miss a real 10% effect **78%** of the time. Size the trial first (~600 per arm for a 10% effect) before concluding that the offer doesn't work. |
 '''),
