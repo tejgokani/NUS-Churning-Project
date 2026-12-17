@@ -4,29 +4,29 @@
 		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="O1 File: churn.csv" position="(120, 200)" />
 		<node id="1" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="O1 Data Table" position="(0, 340)" />
 		<node id="2" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Contract" position="(620, 120)" />
-		<node id="3" name="Rank" qualified_name="Orange.widgets.data.owrank.OWRank" project_name="Orange3" version="" title="O2 Rank" position="(600.9160305343512, 18.473282442748086)" />
+		<node id="3" name="Rank" qualified_name="Orange.widgets.data.owrank.OWRank" project_name="Orange3" version="" title="O2 Rank" position="(717.9228332554396, -14.179778781741708)" />
 		<node id="4" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: InternetService" position="(620, 220)" />
 		<node id="5" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: tenure" position="(620, 320)" />
 		<node id="6" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" project_name="Orange3" version="" title="O3 Sampler A: 60% train" position="(120, 560)" />
 		<node id="7" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" project_name="Orange3" version="" title="O3 Sampler B: 20% val / 20% test" position="(438.32061068702285, 709.0076335877864)" />
 		<node id="8" name="Select Rows" qualified_name="Orange.widgets.data.owselectrows.OWSelectRows" project_name="Orange3" version="" title="O2 Churners only" position="(477.0992366412213, 361.5267175572519)" />
 		<node id="9" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="O2 Churners: tenure vs MonthlyCharges" position="(629.465648854962, 446.41221374045796)" />
-		<node id="10" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="O4 Preprocess: one-hot + normalize" position="(478.01526717557243, 870.9923664122139)" />
-		<node id="11" name="Logistic Regression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="" title="O4 Logistic Regression" position="(720, 660)" />
-		<node id="12" name="Tree" qualified_name="Orange.widgets.model.owtree.OWTreeLearner" project_name="Orange3" version="" title="O4 Tree" position="(720, 755)" />
-		<node id="13" name="kNN" qualified_name="Orange.widgets.model.owknn.OWKNNLearner" project_name="Orange3" version="" title="O4 kNN" position="(720, 850)" />
-		<node id="14" name="SVM" qualified_name="Orange.widgets.model.owsvm.OWSVM" project_name="Orange3" version="" title="O4 SVM" position="(720, 945)" />
-		<node id="15" name="Neural Network" qualified_name="Orange.widgets.model.owneuralnetwork.OWNNLearner" project_name="Orange3" version="" title="O4 Neural Network" position="(720, 1040)" />
+		<node id="10" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="O4 Preprocess: one-hot + normalize" position="(458.96764812795334, 963.5093732149348)" />
+		<node id="11" name="Logistic Regression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="" title="O4 Logistic Regression" position="(749.2517006802722, 632.7891156462586)" />
+		<node id="12" name="Tree" qualified_name="Orange.widgets.model.owtree.OWTreeLearner" project_name="Orange3" version="" title="O4 Tree" position="(730.204081632653, 714.1836734693875)" />
+		<node id="13" name="kNN" qualified_name="Orange.widgets.model.owknn.OWKNNLearner" project_name="Orange3" version="" title="O4 kNN" position="(727.4829931972789, 849.9999999999999)" />
+		<node id="14" name="SVM" qualified_name="Orange.widgets.model.owsvm.OWSVM" project_name="Orange3" version="" title="O4 SVM" position="(750.6122448979592, 926.6326530612247)" />
+		<node id="15" name="Neural Network" qualified_name="Orange.widgets.model.owneuralnetwork.OWNNLearner" project_name="Orange3" version="" title="O4 Neural Network" position="(634.9659863945577, 1074.6938775510205)" />
 		<node id="16" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="O4 Test &amp; Score (validation)" position="(920, 850)" />
-		<node id="17" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="O4 Preprocessed TRAIN (display only)" position="(486.03053435114504, 965.6488549618321)" />
+		<node id="17" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="O4 Preprocessed TRAIN (display only)" position="(552.4901616803377, 1173.9008514125862)" />
 		<node id="18" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="O5 Test &amp; Score (TEST, once)" position="(920, 1150)" />
 		<node id="19" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="O5 Confusion Matrix" position="(1100, 1090)" />
 		<node id="20" name="ROC Analysis" qualified_name="Orange.widgets.evaluate.owrocanalysis.OWROCAnalysis" project_name="Orange3" version="" title="O5 ROC Analysis" position="(1100, 1220)" />
 		<node id="21" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="O6 Select Columns: tenure + MonthlyCharges" position="(1420, 320)" />
 		<node id="22" name="k-Means" qualified_name="Orange.widgets.unsupervised.owkmeans.OWKMeans" project_name="Orange3" version="" title="O6 k-Means (k=3)" position="(1590, 320)" />
 		<node id="23" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="O6 Segments: tenure vs MonthlyCharges" position="(1760, 320)" />
-		<node id="24" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Dependents (fairness flag)" position="(683.1372549019608, -94.11764705882351)" />
-		<node id="25" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Partner (fairness flag)" position="(940, -50)" />
+		<node id="24" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Dependents (fairness flag)" position="(943.6814725890355, -122.00880352140854)" />
+		<node id="25" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="O2 Dist: Partner (fairness flag)" position="(942.0408163265306, -17.346938775510203)" />
 		<node id="26" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="O5 Predictions (LR on TEST)" position="(1100, 1360)" />
 		<node id="27" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="O5 Save: o5_test_predictions.csv" position="(1300, 1360)" />
 	</nodes>
@@ -80,8 +80,8 @@
 &lt;p style="color:#000000;"&gt;&lt;b&gt;OUTCOME:&lt;/b&gt; 7,043 rows · 18 features + target + 1 meta. Churn = Yes 1,869 (26.5%) / No 5,174 (73.5%). The classes are imbalanced, so we judge models on AUC, not accuracy.&lt;/p&gt;
 &lt;/div&gt;
 </text>
-		<arrow id="1" start="(151.90839694656486, 124.3129770992366)" end="(128.0, 182.0)" fill="#1F77B4" />
-		<text id="2" type="text/html" rect="(-60, 790, 470, 200)" font-family="Helvetica" font-size="11">&lt;!--O3--&gt;&lt;div style="background:#EFE8F6; color:#000000; padding:4px;"&gt;
+		<arrow id="1" start="(128.71999114946345, 61.99413651952648)" end="(128.00000000000003, 183.44927536231887)" fill="#1F77B4" />
+		<text id="2" type="text/html" rect="(-87.53623188405794, 788.5507246376811, 470.0, 209.0)" font-family="Helvetica" font-size="11">&lt;!--O3--&gt;&lt;div style="background:#EFE8F6; color:#000000; padding:4px;"&gt;
 &lt;p style="color:#9467BD; font-size:14px;"&gt;&lt;b&gt;O3 · SPLIT 60 / 20 / 20 (TRAIN / VALIDATION / TEST)&lt;/b&gt;&lt;/p&gt;
 &lt;p style="color:#000000;"&gt;&lt;b&gt;WHY:&lt;/b&gt; Models must be judged on customers they never saw. The validation set takes all the tuning trial and error, so the test set stays a fair, one-time exam (Day 2 slide 36: validation techniques).&lt;/p&gt;
 &lt;p style="color:#000000;"&gt;&lt;b&gt;HOW:&lt;/b&gt; Sampler A: fixed proportion 60%, stratified, replicable (seed 42) → Data Sample = &lt;b&gt;TRAIN&lt;/b&gt;. Remaining 40% → Sampler B: 50%, stratified, seed 42 → Data Sample = &lt;b&gt;VALIDATION&lt;/b&gt;, Remaining = &lt;b&gt;TEST&lt;/b&gt;.&lt;/p&gt;
@@ -336,7 +336,7 @@ jAVDaHVybpRLAYaUhZR1YmF1Lg==
 		<properties node_id="18" format="pickle">gASVtQQAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
 bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsDjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
 bmeUSwWMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
-eZRDQgHZ0MsAAwAAAAAAAAAAACYAAAd/AAAE2gAAAAAAAAAmAAAHfwAABNoAAAAAAAAAAAeAAAAA
+eZRDQgHZ0MsAAwAAAAAAAAAAACYAAAd/AAAE2gAAAAAAAAAmAAAHfwAABNoAAAAAAAQAAAeAAAAA
 AAAAACYAAAd/AAAE2pSMEnNodWZmbGVfc3RyYXRpZmllZJSIjAh1c2Vfcm9wZZSJjAtzY29yZV90
 YWJsZZR9lIwQc2hvd19zY29yZV9oaW50c5R9lCiMBk1vZGVsX5SIjAZUcmFpbl+UiYwFVGVzdF+U
 iYwCQ0GUiIwXUHJlY2lzaW9uUmVjYWxsRlN1cHBvcnSUiIwLVGFyZ2V0U2NvcmWUiIwJUHJlY2lz
@@ -397,11 +397,11 @@ lEsBhpRoIEsQhpR1Sv7///+GlGgHSwF1jAphdHRyaWJ1dGVzlH2UKGgiSwFoJUsBaChLAWgrSwFo
 E0sCaC5LAWgxSwFoNEsBaDdLAWg6SwFoPUsBaEBLAWhDSwFoRksBaElLAWhMSwFoT0sBaBdLAmga
 SwF1jAVtZXRhc5R9lGgeSwNzdWJhdS4=
 </properties>
-		<properties node_id="22" format="literal">{'auto_commit': True, 'controlAreaVisible': True, 'k': 3, 'k_from': 2, 'k_to': 8, 'max_iterations': 300, 'n_init': 10, 'normalize': True, 'optimize_k': False, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02\xc6\x00\x00\x01\xaf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x00\x00\x00\x00\x00\x00\x07\x80\x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 ', 'selection': 1, 'smart_init': 0, '__version__': 2}</properties>
+		<properties node_id="22" format="literal">{'auto_commit': True, 'controlAreaVisible': True, 'k': 3, 'k_from': 2, 'k_to': 8, 'max_iterations': 300, 'n_init': 10, 'normalize': True, 'optimize_k': False, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02\xc6\x00\x00\x01\xaf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 \x00\x00\x00\x00\x02\x00\x00\x00\x07\x80\x00\x00\x02\xc6\x00\x00\x01\xcf\x00\x00\x04\xa6\x00\x00\x03 ', 'selection': 1, 'smart_init': 0, '__version__': 2}</properties>
 		<properties node_id="23" format="pickle">gASViAQAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
 bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
-ZW9tZXRyeZRDQgHZ0MsAAwAAAAAAAAAAACYAAARLAAADAQAAAAAAAABGAAAESwAAAwEAAAAAAAAA
-AAeAAAAAAAAAAEYAAARLAAADAZSMCXNlbGVjdGlvbpROjBF0b29sdGlwX3Nob3dzX2FsbJSIjA92
+ZW9tZXRyeZRDQgHZ0MsAAwAAAAAAAAAAACYAAAd/AAAE2gAAAAAAAABGAAAESwAAAwEAAAAAAAQA
+AAeAAAAAAAAAACYAAAd/AAAE2pSMCXNlbGVjdGlvbpROjBF0b29sdGlwX3Nob3dzX2FsbJSIjA92
 aXN1YWxfc2V0dGluZ3OUfZSMBWdyYXBolH2UKIwXYWdncmVnYXRlX2RlbnNlX3JlZ2lvbnOUiYwL
 YWxwaGFfdmFsdWWUS4CMDWNsYXNzX2RlbnNpdHmUiYwRaml0dGVyX2NvbnRpbnVvdXOUiYwLaml0
 dGVyX3NpemWUSwCME2xhYmVsX29ubHlfc2VsZWN0ZWSUiYwWb3J0aG9ub3JtYWxfcmVncmVzc2lv
@@ -423,7 +423,7 @@ aG9klEsBaCVLAYwKU2lsaG91ZXR0ZZRLAnV1YmF1Lg==
 		<properties node_id="24" format="pickle">gASVNQMAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
 YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
 bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAAAAAAAmAAAHfwAA
-BNoAAAAAAAAARgAABEsAAAKxAAAAAAAEAAAHgAAAAAAAAAAmAAAHfwAABNqUjAtzaG93X2xlZ2Vu
+BNoAAAAAAAAAJgAAB38AAATaAAAAAAAEAAAHgAAAAAAAAAAmAAAHfwAABNqUjAtzaG93X2xlZ2Vu
 ZJSIjApzaG93X3Byb2JzlIiMDHNvcnRfYnlfZnJlcZSJjA9zdGFja2VkX2NvbHVtbnOUiYwPdmlz
 dWFsX3NldHRpbmdzlH2UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jh
 bmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwEY3ZhcpSM
@@ -438,8 +438,8 @@ SwF1jAVtZXRhc5R9lIwKY3VzdG9tZXJJRJRLA3N1YmF1Lg==
 </properties>
 		<properties node_id="25" format="pickle">gASVNQMAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
 YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
-bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAAAAAAAmAAAESwAA
-ArEAAAAAAAAARgAABEsAAAKxAAAAAAAAAAAHgAAAAAAAAABGAAAESwAAArGUjAtzaG93X2xlZ2Vu
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAAAAAAAmAAAHfwAA
+BNoAAAAAAAAARgAABEsAAAKxAAAAAAAEAAAHgAAAAAAAAAAmAAAHfwAABNqUjAtzaG93X2xlZ2Vu
 ZJSIjApzaG93X3Byb2JzlIiMDHNvcnRfYnlfZnJlcZSJjA9zdGFja2VkX2NvbHVtbnOUiYwPdmlz
 dWFsX3NldHRpbmdzlH2UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jh
 bmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwEY3ZhcpSM
